@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الشرح الشامل: الدارة RL (الوشيعة) | منصة نوفل</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --primary: #8e44ad; /* لون بنفسجي مميز للوشيعة */
+            --dark: #2c3e50;
+            --light: #f4f6f7;
+            --highlight: #e74c3c;
+            --success: #27ae60;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f0f3f4;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 8px solid var(--primary);
+        }
+
+        /* الهيدر */
+        header {
+            text-align: center;
+            border-bottom: 2px dashed #ddd;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-family: 'Cairo', sans-serif;
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        .tag {
+            background: var(--dark);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* العناوين */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-left: 15px;
+        }
+
+        h2 { margin: 0; color: var(--dark); font-family: 'Cairo', sans-serif; }
+
+        /* المحتوى */
+        .card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            border-right: 4px solid var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .formula {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.2rem;
+            border: 1px solid #ddd;
+            margin: 10px 0;
+            direction: ltr;
+        }
+
+        /* الجداول والمقارنات */
+        .grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 300px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .rise { background: #e8f8f5; border: 1px solid var(--success); }
+        .fall { background: #fdedec; border: 1px solid var(--highlight); }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+        th { background: var(--dark); color: white; }
+
+        /* زر الطباعة */
+        .btn {
+            display: block;
+            width: 200px;
+            margin: 40px auto;
+            padding: 15px;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .btn:hover { background: var(--primary); }
+
+        @media print {
+            .btn { display: none; }
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; border: none; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>الشرح الشامل: الدارة RL (الوشيعة)</h1>
+        <div class="tag">منصة نوفل التعليمية | الوحدة 03</div>
+        <p>شرح مبسط، قوانين دقيقة، ومنهجية الإجابة في البكالوريا</p>
+    </header>
+
+    <div class="section-header">
+        <div class="icon-box">1</div>
+        <h2>ما هي الوشيعة؟ وما هو دورها؟</h2>
+    </div>
+    <div class="card">
+        <p><strong>التعريف:</strong> هي سلك ناقل ملفوف ومطلي بمادة عازلة، تتميز بذاتية \(L\) (هنري \(H\)) ومقاومة داخلية \(r\) (أوم \(\Omega\)).</p>
+        <p><strong>الدور الأساسي:</strong> تمانع (تعرقل) التغير في شدة التيار الكهربائي.
+            <ul>
+                <li>عند غلق القاطعة: تؤخر ظهور التيار (حتى يصل لقيمته الأعظمية).</li>
+                <li>عند فتح القاطعة: تؤخر انقطاع التيار.</li>
+            </ul>
+        </p>
+        <p><strong>قانون التوتر بين طرفيها \(u_b(t)\):</strong></p>
+        <div class="formula">\( u_b(t) = L \frac{di}{dt} + r \cdot i \)</div>
+        <ul>
+            <li>إذا كانت الوشيعة <strong>صرفة (ممثالية)</strong>: \(r=0\) وتصبح \( u_b = L \frac{di}{dt} \).</li>
+            <li>في <strong>النظام الدائم</strong> (التيار ثابت \(\frac{di}{dt}=0\)): تتصرف كناقل أومي \( u_b = r \cdot I_0 \).</li>
+        </ul>
+    </div>
+
+    <div class="section-header">
+        <div class="icon-box">2</div>
+        <h2>دراسة تطور شدة التيار \(i(t)\)</h2>
+    </div> 
+
+[Image of RL circuit diagram]
+
+    
+    <div class="grid">
+        <div class="col rise">
+            <h3 style="color:var(--success); text-align:center;">1. حالة غلق القاطعة (ظهور التيار)</h3>
+            <p><strong>قانون جمع التوترات:</strong></p>
+            <div class="formula">\( u_b + u_R = E \)</div>
+            <p>بالتعويض: \( L\frac{di}{dt} + ri + Ri = E \)</p>
+            <p>نستخرج \(i\) عامل مشترك ونضع \(R_{eq} = R+r\):</p>
+            <div class="formula">\( L\frac{di}{dt} + R_{eq} \cdot i = E \)</div>
+            <p><strong>المعادلة التفاضلية (بالقسمة على \(L\)):</strong></p>
+            <div class="formula">\( \frac{di}{dt} + \frac{R_{eq}}{L} i = \frac{E}{L} \)</div>
+            <p><strong>الحل الزمني:</strong> (تزايد)</p>
+            <div class="formula">\( i(t) = I_0(1 - e^{-\frac{t}{\tau}}) \)</div>
+            <p>حيث \( I_0 = \frac{E}{R_{eq}} \) (التيار الأعظمي).</p>
+        </div>
+
+        <div class="col fall">
+            <h3 style="color:var(--highlight); text-align:center;">2. حالة فتح القاطعة (انقطاع التيار)</h3>
+            <p><strong>ملاحظة:</strong> يجب وجود "صمام ثنائي" لحماية الدارة من الشرارة.</p>
+            <p><strong>قانون جمع التوترات:</strong></p>
+            <div class="formula">\( u_b + u_R = 0 \)</div>
+            <div class="formula">\( L\frac{di}{dt} + R_{eq} \cdot i = 0 \)</div>
+            <p><strong>المعادلة التفاضلية:</strong></p>
+            <div class="formula">\( \frac{di}{dt} + \frac{R_{eq}}{L} i = 0 \)</div>
+            <p><strong>الحل الزمني:</strong> (تناقص)</p>
+            <div class="formula">\( i(t) = I_0 e^{-\frac{t}{\tau}} \)</div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <div class="icon-box">3</div>
+        <h2>المنحنيات البيانية وتفسيرها</h2>
+    </div>
+    <div class="card">
+        <div class="grid">
+             <div>
+                <h4>منحنى ظهور التيار (Growth)</h4>
+                 
+                 <p>يبدأ التيار من 0 ويزداد تدريجياً حتى يثبت عند القيمة \(I_0 = E/R_{eq}\).</p>
+             </div>
+             <div>
+                <h4>منحنى انقطاع التيار (Decay)</h4>
+                 
+                 <p>يبدأ التيار من \(I_0\) ويتناقص تدريجياً حتى ينعدم.</p>
+             </div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <div class="icon-box">4</div>
+        <h2>ثابت الزمن \( \tau \)</h2>
+    </div>
+    <div class="card">
+        <p><strong>العبارة:</strong></p>
+        <div class="formula">\( \tau = \frac{L}{R_{eq}} = \frac{L}{R+r} \)</div>
+        <p><strong>المدلول الفيزيائي:</strong> كلما كان \(\tau\) أكبر، كان تأخر ظهور/انقطاع التيار أكبر (الوشيعة تقاوم أكثر).</p>
+        <p><strong>التحليل البعدي (مهم جداً):</strong></p>
+        <div style="background:white; padding:10px; border-radius:5px; direction:ltr; text-align:left;">
+            $$ [U] = [L] \frac{[I]}{[T]} \Rightarrow [L] = \frac{[U][T]}{[I]} $$
+            $$ [U] = [R][I] \Rightarrow [R] = \frac{[U]}{[I]} $$
+            $$ [\tau] = \frac{[L]}{[R]} = \frac{[U][T]/[I]}{[U]/[I]} = [T] \quad (s) $$
+        </div>
+    </div>
+
+    <div class="section-header">
+        <div class="icon-box">5</div>
+        <h2>تطور التوتر بين طرفي الوشيعة \( u_b(t) \)</h2>
+    </div>
+    <div class="card" style="border-right-color: #e67e22;">
+        <p>انتبه! التوتر بين طرفي الوشيعة <strong>لا ينعدم</strong> في النظام الدائم إذا كانت لها مقاومة داخلية \(r\).</p>
+        <ul>
+            <li><strong>عند اللحظة \(t=0\) (غلق القاطعة):</strong> الوشيعة تمانع بشدة، \( i=0 \)، ويكون \( u_b(0) = E \).</li>
+            <li><strong>في النظام الدائم \(t \to \infty\):</strong> \( i = I_0 \)، مشتق التيار معدوم، ويكون:
+                <div class="formula">\( u_b(\infty) = r \cdot I_0 \)</div>
+            </li>
+            <li>إذا كانت وشيعة صرفة (\(r=0\))، فإن \(u_b\) ينعدم في النظام الدائم.</li>
+        </ul>
+    </div>
+
+    <div class="section-header">
+        <div class="icon-box">6</div>
+        <h2>الطاقة المخزنة في الوشيعة</h2>
+    </div> 
+    <div class="card">
+        <p>تخزن الوشيعة طاقة <strong>كهرومغناطيسية</strong>.</p>
+        <p><strong>العبارة اللحظية:</strong></p>
+        <div class="formula">\( E_m(t) = \frac{1}{2} L \cdot [i(t)]^2 \)</div>
+        <p><strong>الطاقة الأعظمية (في النظام الدائم):</strong></p>
+        <div class="formula">\( E_{m_{max}} = \frac{1}{2} L \cdot I_0^2 \)</div>
+    </div>
+
+    <button class="btn" onclick="window.print()">طباعة الدرس PDF</button>
+
+</div>
+
+</body>
+</html>
